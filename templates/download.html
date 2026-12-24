@@ -7,7 +7,7 @@
 </head>
 <body>
     <h1>{{ video_info.title }}</h1>
-    <p>Views: {{ video_info.views }}</p>
+    <p>Views: {{ video_info.views if video_info.views is not none else 'Unknown' }}</p>
     <form method="POST" action="/download">
         <input type="hidden" name="url" value="{{ url }}">
         <button type="submit">Download Video</button>
