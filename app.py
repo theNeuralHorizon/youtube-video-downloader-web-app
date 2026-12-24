@@ -13,7 +13,7 @@ templates = Jinja2Templates(directory="templates")
 # Pydantic model for video info response
 class VideoInfo(BaseModel):
     title: str
-    views: int
+    views: Optional[int] = None
 
 def get_video_info(url: str) -> Optional[VideoInfo]:
     try:
@@ -21,7 +21,7 @@ def get_video_info(url: str) -> Optional[VideoInfo]:
         with yt_dlp.YoutubeDL(ydl_opts_info) as ydl:
             info = ydl.extract_info(url, download=False)
             title = info.get('title', 'Unknown title')
-            views = info.get('view_count', 'Unknown views')
+            views = info.get('view_count')
             return VideoInfo(title=title, views=views)
     except Exception as e:
         return None
